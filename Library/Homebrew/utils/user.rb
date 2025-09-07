@@ -31,4 +31,8 @@ class User < SimpleDelegator
 
     @current = T.let(new(pwuid.name), T.nilable(T.attached_class))
   end
+
+  # This explicit delegator exists to make to_s visible to sorbet.
+  sig { returns(String) }
+  def to_s = __getobj__.to_s
 end
