@@ -182,7 +182,8 @@ module Homebrew
 
       sig {
         params(old_keys: T::Array[Symbol], old_bottle_spec: BottleSpecification,
-               new_bottle_hash: T::Hash[String, T.untyped]).returns(T::Array[T::Array[String]])
+               new_bottle_hash: T::Hash[String, T.untyped]).returns([T::Array[String],
+                                                                     T::Array[T::Hash[Symbol, String]]])
       }
       def merge_bottle_spec(old_keys, old_bottle_spec, new_bottle_hash)
         mismatches = []
@@ -861,7 +862,7 @@ module Homebrew
 
       sig {
         params(formula: Formula, formula_ast: Utils::AST::FormulaAST,
-               bottle_hash: T::Hash[String, T.untyped]).returns(T.nilable(T::Array[String]))
+               bottle_hash: T::Hash[String, T.untyped]).returns(T.nilable(T::Array[T::Hash[Symbol, String]]))
       }
       def old_checksums(formula, formula_ast, bottle_hash)
         bottle_node = T.cast(formula_ast.bottle_block, T.nilable(RuboCop::AST::BlockNode))
